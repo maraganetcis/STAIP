@@ -1,0 +1,22 @@
+{
+  "name": "staip-assistant",
+  "version": "1.0.0",
+  "description": "Groq, Kakao, Naver, KakaoPay, MCP를 연결하는 종합 인공지능 비서 웹사이트",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "keywords": [
+    "ai-assistant",
+    "groq",
+    "kakao",
+    "naver",
+    "mcp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>STAIP 종합 AI 비서</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Groq · Kakao · Naver · KakaoPay · MCP</p>
+          <h1>API를 한곳에 묶은<br />종합 인공지능 비서</h1>
+          <p class="hero-copy">
+            Groq LLM을 중심으로 검색, 카카오 메시지, 결제 준비, MCP 도구 조회를 서버 프록시로 안전하게 연결합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#assistant">비서 사용하기</a>
+            <a class="button ghost" href="#setup">API 넣는 법</a>
+          </div>
+        </div>
+        <div class="status-panel" aria-label="API 설정 상태">
+          <h2>연동 상태</h2>
+          <div id="configStatus" class="status-grid">불러오는 중...</div>
+        </div>
+      </section>
+
+      <section id="assistant" class="workspace">
+        <div class="chat-card">
+          <div class="section-heading">
+            <p class="eyebrow">AI Assistant</p>
+            <h2>무엇을 도와드릴까요?</h2>
+          </div>
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+          <form id="chatForm" class="chat-form">
+            <textarea id="prompt" rows="4" placeholder="예: 네이버/카카오에서 오늘 AI 뉴스를 찾아 요약하고, 카카오톡으로 공유할 문장을 만들어줘."></textarea>
+            <fieldset class="tool-hints">
+              <legend>도구 힌트</legend>
+              <label><input type="checkbox" value="naver" checked /> Naver 검색</label>
+              <label><input type="checkbox" value="kakao" checked /> Kakao 검색</label>
+              <label><input type="checkbox" value="kakaotalk" /> KakaoTalk</label>
+              <label><input type="checkbox" value="kakaopay" /> KakaoPay</label>
+              <label><input type="checkbox" value="mcp" /> MCP</label>
+            </fieldset>
+            <button class="button primary" type="submit">Groq로 질문하기</button>
+          </form>
+        </div>
+
+        <aside class="tools-card">
+          <h2>빠른 도구 테스트</h2>
+          <label>
+            검색어
+            <input id="searchQuery" value="인공지능 비서" />
+          </label>
+          <div class="split-actions">
+            <button class="button secondary" data-action="naver">Naver 검색</button>
+            <button class="button secondary" data-action="kakao">Kakao 검색</button>
+          </div>
+          <label>
+            카카오톡 메시지
+            <textarea id="kakaoMessage" rows="3">STAIP 종합 AI 비서 테스트 메시지입니다.</textarea>
+          </label>
+          <button class="button secondary" data-action="kakao-message">나에게 카카오톡 보내기</button>
+          <button class="button secondary" data-action="kakaopay">KakaoPay 결제 준비</button>
+          <button class="button secondary" data-action="mcp">MCP 도구 목록</button>
+          <pre id="toolOutput" class="tool-output">결과가 여기에 표시됩니다.</pre>
+        </aside>
+      </section>
+
+      <section id="setup" class="setup-card">
+        <div class="section-heading">
+          <p class="eyebrow">Setup</p>
+          <h2>API 키 넣는 순서</h2>
+        </div>
+        <ol class="setup-list">
+          <li><strong>.env.example을 .env로 복사</strong>한 뒤 필요한 키를 채웁니다.</li>
+          <li><strong>Groq</strong>: 콘솔에서 API Key를 발급해 <code>GROQ_API_KEY</code>에 넣습니다.</li>
+          <li><strong>Kakao</strong>: Kakao Developers 앱의 REST API 키를 <code>KAKAO_REST_API_KEY</code>에 넣고, 카카오톡 메시지는 OAuth 동의 후 받은 사용자 토큰을 <code>KAKAO_ACCESS_TOKEN</code>에 넣습니다.</li>
+          <li><strong>Naver</strong>: 애플리케이션 등록 후 Client ID/Secret을 <code>NAVER_CLIENT_ID</code>, <code>NAVER_CLIENT_SECRET</code>에 넣습니다.</li>
+          <li><strong>KakaoPay</strong>: 테스트 CID와 Secret Key를 <code>KAKAOPAY_CID</code>, <code>KAKAOPAY_SECRET_KEY</code>에 넣습니다.</li>
+          <li><strong>MCP</strong>: HTTP로 노출된 MCP 서버 주소를 <code>MCP_SERVER_URL</code>에 넣습니다.</li>
+          <li><code>npm start</code>를 실행하고 <code>http://localhost:3000</code>으로 접속합니다.</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
